@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+/* Tactile stretch & lift hover interactions for STUDYVERSE cards and boxes */
+.sv-kpi-hover {
+  transform-origin: center center;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.sv-kpi-hover:hover {
+  transform: translateY(-3px) scale(1.035);
+  border-color: rgba(99, 102, 241, 0.55);
+  box-shadow: 0 12px 26px -10px rgba(79, 70, 229, 0.24);
+}
+
+.sv-card-hover {
+  transform-origin: center center;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.sv-card-hover:hover {
+  transform: translateY(-2px) scale(1.015);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.18);
+}
+
+.sv-tile-hover {
+  transform-origin: center center;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.sv-tile-hover:hover {
+  transform: translateX(3px) scale(1.015);
+  border-color: rgba(99, 102, 241, 0.45);
+  box-shadow: 0 6px 16px -8px rgba(79, 70, 229, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-kpi-hover:hover,
+  .sv-card-hover:hover,
+  .sv-tile-hover:hover {
+    transform: none;
+  }
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.7);
+}
