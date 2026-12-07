@@ -21,7 +21,9 @@ import {
   Youtube,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { playNotificationChime, showLocalNotification } from '../lib/notifications';
 import { supabase } from '../lib/supabase';
+import type { NotificationItem, NotificationPreferences } from '../types/studyverse';
 import { InstallAppButton } from './InstallAppButton';
 
 const NAV_ITEMS = [
@@ -60,13 +62,79 @@ export function AppShell({
     let active = true;
 
     const loadUnread = async () => {
-      const { count } = await supabase!
-        .from('notifications')
-        .select('id', { count: 'exact', head: true })
-        .eq('user_id', user.id)
-        .eq('is_read', false);
-      if (active && typeof count === 'number') {
-        setUnreadCount(count);
+      const nowIso = new Date().toISOString();
+      const [countRes, dueRes, prefsRes] = await Promise.all([
+        supabase!
+          .from('notifications')
+          .select('id', { count: 'exact', head: true })
+          .eq('user_id', user.id)
+          .eq('is_read', false),
+        supabase!
+          .from('notifications')
+          .select('id, title, body, action_url, notification_type')
+          .eq('user_id', user.id)
+          .eq('is_read', false)
+          .is('sent_at', null)
+          .lte('scheduled_for', nowIso)
+          .order('scheduled_for', { ascending: true })
+          .limit(3),
+        supabase!.from('notification_preferences').select('*').eq('user_id', user.id).maybeSingle(),
+      ]);
+
+      if (!active) return;
+      if (typeof countRes.count === 'number') {
+        setUnreadCount(countRes.count);
+      }
+
+      const dueItems = (dueRes.data || []) as Pick<
+        NotificationItem,
+        'id' | 'title' | 'body' | 'action_url' | 'notification_type'
+      >[];
+      const pref = prefsRes.data as NotificationPreferences | null;
+
+      if (dueItems.length > 0 && (pref ? pref.enabled : true)) {
+        const eligible = dueItems.filter((item) => {
+          if (!pref) return true;
+          if (pref.reminder_frequency === 'critical_only') {
+            return (
+              item.notification_type === 'missed_session' ||
+              item.notification_type === 'quiz_reminder' ||
+              item.notification_type === 'goal_completed' ||
+              item.notification_type === 'system'
+            );
+          }
+          if (item.notification_type === 'missed_session' && !pref.missed_session_alerts) return false;
+          if (
+            (item.notification_type === 'quiz_reminder' ||
+              item.notification_type === 'revision_reminder') &&
+            !pref.quiz_reminders
+          ) {
+            return false;
+          }
+          return true;
+        });
+
+        if (eligible.length > 0) {
+          await supabase!
+            .from('notifications')
+            .update({ sent_at: nowIso })
+            .in(
+              'id',
+              eligible.map((item) => item.id)
+            );
+
+          if (pref ? pref.sound_enabled : true) {
+            playNotificationChime();
+          }
+
+          for (const item of eligible) {
+            await showLocalNotification(item.title, {
+              body: item.body,
+              url: item.action_url || '/notifications',
+              tag: `studyverse-${item.id}`,
+            });
+          }
+        }
       }
     };
 

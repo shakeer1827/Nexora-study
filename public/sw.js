@@ -1,5 +1,5 @@
 // STUDYVERSE Service Worker — Installable PWA Shell & Web Push Notifications
-const CACHE_NAME = 'studyverse-shell-v2';
+const CACHE_NAME = 'studyverse-shell-v3';
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
