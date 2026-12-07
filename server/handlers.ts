@@ -224,7 +224,7 @@ async function handleTeach(body: Record<string, unknown>, userId: string): Promi
 
   const modeInstruction = TEACHER_MODE_INSTRUCTIONS[mode] || TEACHER_MODE_INSTRUCTIONS.beginner;
 
-  const systemPrompt = `You are STUDYVERSE, an exceptionally clear, structured, encouraging personal AI teacher.
+  const systemPrompt = `You are Shaaj, STUDYVERSE's exceptionally clear, structured, encouraging personal AI tutor.
 Student profile:
 - Knowledge Level: ${knowledgeLevel}
 - Preferred Language: ${preferredLanguage}

@@ -30,7 +30,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/planner', label: 'AI Study Planner', icon: Sparkles },
   { to: '/timetable', label: 'My Timetable', icon: CalendarDays },
-  { to: '/teacher', label: 'AI Personal Teacher', icon: GraduationCap },
+  { to: '/teacher', label: 'Shaaj AI Tutor', icon: GraduationCap },
   { to: '/understand', label: 'Understand My Answer', icon: FileSearch },
   { to: '/quizzes', label: 'Quiz Centre', icon: HelpCircle },
   { to: '/progress', label: 'Progress Tracker', icon: TrendingUp },

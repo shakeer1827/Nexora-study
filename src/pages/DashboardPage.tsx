@@ -168,7 +168,7 @@ export function DashboardPage() {
               className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-2 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-slate-700 transition-colors"
             >
               <GraduationCap className="h-4 w-4" />
-              Ask AI Teacher
+              Ask Shaaj AI
             </Link>
           </div>
 
