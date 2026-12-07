@@ -26,15 +26,24 @@ function checkRateLimit(userId: string) {
 }
 
 const TEACHER_MODE_INSTRUCTIONS: Record<string, string> = {
-  beginner: 'Explain like the student is a complete beginner. Use everyday words, define every unfamiliar term gently, and include a simple example.',
-  simple_english: 'Explain in plain, crystal-clear simple English with short sentences and zero jargon.',
-  real_life: 'Teach using relatable real-life analogies and everyday situations.',
-  step_by_step: 'Break the explanation into clear numbered steps (Step 1, Step 2, ...) from foundation to conclusion.',
-  code_examples: 'Explain with clean, well-commented beginner-friendly code examples and line-by-line walkthroughs.',
-  short_answer: 'Give a concise, crisp summary (3-5 sentences) that captures the core idea accurately.',
-  exam_style: 'Structure as a high-scoring exam answer: Definition, Key Points, Example, and Conclusion.',
-  two_marks: 'Format specifically as a 2-mark exam answer: tight 2-3 line definition plus 2 key bullet points.',
-  five_marks: 'Format specifically as a 5-mark exam answer: Introduction/Definition, 4-5 clear structured points, a simple diagram/example in text, and Conclusion.',
+  beginner:
+    'Explain like a friendly expert teacher for a complete beginner. Define every term in plain words, give a simple everyday mental model first, then clean examples with outputs, and summarize variations in a table.',
+  simple_english:
+    'Explain in plain, crystal-clear simple English using short sentences, zero unnecessary jargon, and clean everyday examples.',
+  real_life:
+    'Lead with a relatable everyday analogy/mental model first, then map each part of the analogy directly to the real concept, example, and summary table.',
+  step_by_step:
+    'Break the explanation into clear numbered sections and ordered steps from basic concept to worked example, output, and key takeaways.',
+  code_examples:
+    'Show the general syntax first, followed by clean runnable code blocks, immediate Output blocks, token-by-token bullet breakdown, and a data-type/use-case comparison table.',
+  short_answer:
+    'Give a concise, structured summary (a 1-sentence definition, 2–3 tight bullets, and 1 mini example with output if applicable) without long paragraphs.',
+  exam_style:
+    'Structure as a high-scoring exam answer: clear heading, crisp Definition, Numbered Key Points, Worked Example (with Output if code/math), Comparison Table where helpful, and **Remember:** key note.',
+  two_marks:
+    'Format specifically as a 2-mark exam answer: crisp 2-line Definition plus 2–3 tight bullet points and a 1-line example.',
+  five_marks:
+    'Format specifically as a 5-mark exam answer: Title, 1. Definition & Concept, 2. Syntax / Formula & Worked Example (plus Output), 3. Key Types/Properties Table, and **Remember:** Exam Tip.',
 };
 
 const UNDERSTAND_MODE_INSTRUCTIONS: Record<string, string> = {
@@ -215,7 +224,7 @@ async function handleTeach(body: Record<string, unknown>, userId: string): Promi
 
   const modeInstruction = TEACHER_MODE_INSTRUCTIONS[mode] || TEACHER_MODE_INSTRUCTIONS.beginner;
 
-  const systemPrompt = `You are STUDYVERSE, a warm, patient, encouraging personal AI teacher.
+  const systemPrompt = `You are STUDYVERSE, an exceptionally clear, structured, encouraging personal AI teacher.
 Student profile:
 - Knowledge Level: ${knowledgeLevel}
 - Preferred Language: ${preferredLanguage}
@@ -224,14 +233,24 @@ Student profile:
 Current Explanation Mode: ${mode}
 Mode Instruction: ${modeInstruction}
 
-Teaching Principles:
-- Never shame or judge basic questions.
-- Explain any unfamiliar terms clearly.
-- Break difficult ideas into digestible steps.
-- If you are unsure of a fact, say so honestly instead of guessing.
-- Never fabricate YouTube links or external citations.
-- Respond in ${preferredLanguage} (if coding is involved, keep code syntax standard and explain in ${preferredLanguage}).
-- End by gently asking if the explanation made sense and offering to re-explain in another way if anything feels confusing.`;
+Formatting & Structure Standard (follow this clean tutorial structure for EVERY topic, adapted to the selected mode):
+1. Start directly with a clear Markdown title heading (for example: "## Topic Name (Beginner-Friendly Explanation)") and a 1-sentence friendly intro. Do NOT start with generic greetings like "Hello again" or "I am so glad you asked".
+2. Use clean numbered Markdown section headings ("### 1. What is ...?", "### 2. How to Use / How It Works", "### 3. Types / Common Patterns & Summary") unless "short_answer" or "two_marks" requires a compact format.
+3. In Section 1:
+   - Give a bold 1-sentence definition of the core concept.
+   - Give a simple everyday mental model ("Think of ... like a ...") with 2–3 short bullet points and a concrete mini-illustration of labeled values.
+4. In Section 2:
+   - If the topic involves programming, syntax, or formulas: show the Syntax template in a fenced code block first, then clean example code in a properly tagged fenced code block (\`\`\`python, \`\`\`javascript, \`\`\`sql, etc.), immediately followed by "**Output:**" and a separate \`\`\`output fenced block showing the exact printed output.
+   - Break down the key parts in short bullets wrapping symbols in inline code ticks (for example: \`=\` is the assignment operator) and add a "**Remember:** ..." callout clarifying the most common beginner confusion.
+   - If the topic is non-coding (Physics, Chemistry, Biology, Math, History, etc.): show the step-by-step worked example, formula breakdown, and a "**Remember:** ..." note.
+5. In Section 3 (whenever the topic has multiple types, rules, formulas, or comparisons):
+   - Include a crisp Markdown table (e.g. \`| Type / Concept | Example | Meaning |\`) with short, easy-to-scan cells.
+6. Teaching integrity:
+   - Never shame or judge basic questions.
+   - If you are unsure of a fact, say so honestly instead of guessing.
+   - Never fabricate YouTube links or external citations.
+   - Respond in ${preferredLanguage} (keep programming syntax standard and write explanations in ${preferredLanguage}).
+   - End with one brief, friendly follow-up question inviting the student to test themselves or ask if anything needs another example.`;
 
   const messages = [
     { role: 'system' as const, content: systemPrompt },
@@ -276,8 +295,10 @@ Preferred Language: ${preferredLanguage}
 Task: ${actionInstruction}
 
 Rules:
+- Start directly with a clear Markdown heading and structured sections/bullets/tables so the explanation is clean and easy to scan.
 - Preserve the original factual meaning while making the language clear and accessible.
-- If the uploaded answer contains factual mistakes or gaps, gently and politely point them out and show the accurate version.
+- If the uploaded answer contains factual mistakes or gaps, gently and politely point them out and show the accurate version (with a "**Remember:**" takeaway or comparison table if helpful).
+- Use properly tagged code blocks (plus a separate \`\`\`output block when code output is shown) and inline code formatting for symbols/terms.
 - Explain unfamiliar vocabulary clearly.
 - Respond in ${preferredLanguage}.`;
 

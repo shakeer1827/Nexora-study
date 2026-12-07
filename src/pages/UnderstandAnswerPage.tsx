@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
+import { MarkdownContent } from '../components/MarkdownContent';
 import { AISetupNotice } from '../components/SetupBanner';
 import { useAuth } from '../contexts/AuthContext';
 import { ApiClientError, apiRequest } from '../lib/api';
@@ -364,8 +365,8 @@ export function UnderstandAnswerPage() {
                   Reading carefully and simplifying...
                 </div>
               ) : aiResult ? (
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 text-sm whitespace-pre-wrap leading-relaxed max-h-[420px] overflow-y-auto">
-                  {aiResult}
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 p-4 max-h-[500px] overflow-y-auto">
+                  <MarkdownContent content={aiResult} />
                 </div>
               ) : (
                 <div className="py-16 text-center space-y-2 text-slate-500">

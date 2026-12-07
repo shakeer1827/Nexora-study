@@ -10,6 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AppShell } from '../components/AppShell';
+import { MarkdownContent } from '../components/MarkdownContent';
 import { AISetupNotice } from '../components/SetupBanner';
 import { useAuth } from '../contexts/AuthContext';
 import { ApiClientError, apiRequest } from '../lib/api';
@@ -305,13 +306,13 @@ export function AITeacherPage() {
                     className={`flex flex-col ${m.role === 'user' ? 'items-end' : 'items-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm whitespace-pre-wrap leading-relaxed ${
+                      className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                         m.role === 'user'
-                          ? 'bg-indigo-600 text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100'
+                          ? 'max-w-[85%] bg-indigo-600 text-white whitespace-pre-wrap'
+                          : 'w-full max-w-[96%] sm:max-w-[92%] bg-slate-50/90 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-100'
                       }`}
                     >
-                      {m.content}
+                      {m.role === 'assistant' ? <MarkdownContent content={m.content} /> : m.content}
                     </div>
 
                     {m.role === 'assistant' && (

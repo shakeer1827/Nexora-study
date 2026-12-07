@@ -15,6 +15,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { apiRequest } from '../../lib/api';
+import { MarkdownContent } from '../MarkdownContent';
 import type { CounsellorMessage } from '../../lib/careerStorage';
 import type {
   CareerDeadlineReminder,
@@ -303,7 +304,11 @@ export function AICounsellorSection({
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
                   {msg.role === 'user' ? 'You' : 'STUDYVERSE AI Career Counsellor'}
                 </p>
-                <p className="whitespace-pre-line text-slate-800 dark:text-slate-200 leading-relaxed">{msg.content}</p>
+                {msg.role === 'user' ? (
+                  <p className="whitespace-pre-line text-slate-800 dark:text-slate-200 leading-relaxed">{msg.content}</p>
+                ) : (
+                  <MarkdownContent content={msg.content} />
+                )}
 
                 {Array.isArray(msg.recommendations) && msg.recommendations.length > 0 && (
                   <div className="grid gap-3 md:grid-cols-2 pt-2">
