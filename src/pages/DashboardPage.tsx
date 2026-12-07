@@ -174,15 +174,17 @@ export function DashboardPage() {
 
           {/* KPI Cards */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="sv-kpi-hover group cursor-default rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+            <div className="sv-kpi-hover group cursor-default rounded-2xl border border-indigo-200/75 dark:border-indigo-900/50 bg-gradient-to-br from-white via-white to-indigo-50/75 dark:from-slate-900 dark:to-indigo-950/25 p-5">
+              <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 text-xs font-medium">
                 <span>Overall Progress</span>
-                <TrendingUp className="h-4 w-4 text-indigo-600 transition-transform duration-200 group-hover:scale-115" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100/80 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
+                  <TrendingUp className="h-4 w-4 transition-transform duration-200 group-hover:scale-115" />
+                </span>
               </div>
-              <p className="mt-2 font-display text-2xl font-bold transition-transform duration-200 origin-left group-hover:scale-105">{overallProgress}%</p>
-              <div className="mt-2 h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden transition-all duration-200 group-hover:h-2.5">
+              <p className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white transition-transform duration-200 origin-left group-hover:scale-105">{overallProgress}%</p>
+              <div className="mt-2 h-2 w-full rounded-full bg-indigo-100/80 dark:bg-slate-800 overflow-hidden transition-all duration-200 group-hover:h-2.5">
                 <div
-                  className="h-full rounded-full bg-indigo-600 transition-all"
+                  className="h-full rounded-full bg-gradient-to-r from-indigo-600 to-violet-500 transition-all"
                   style={{ width: `${overallProgress}%` }}
                 />
               </div>
@@ -191,12 +193,14 @@ export function DashboardPage() {
               </p>
             </div>
 
-            <div className="sv-kpi-hover group cursor-default rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+            <div className="sv-kpi-hover group cursor-default rounded-2xl border border-amber-200/75 dark:border-amber-900/50 bg-gradient-to-br from-white via-white to-amber-50/75 dark:from-slate-900 dark:to-amber-950/25 p-5">
+              <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 text-xs font-medium">
                 <span>Daily Study Streak</span>
-                <Flame className="h-4 w-4 text-amber-500 transition-transform duration-200 group-hover:scale-115" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-100/80 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
+                  <Flame className="h-4 w-4 transition-transform duration-200 group-hover:scale-115" />
+                </span>
               </div>
-              <p className="mt-2 font-display text-2xl font-bold transition-transform duration-200 origin-left group-hover:scale-105">
+              <p className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white transition-transform duration-200 origin-left group-hover:scale-105">
                 {streak?.current_streak || 0} {streak?.current_streak === 1 ? 'day' : 'days'}
               </p>
               <p className="mt-2 text-xs text-slate-500">
@@ -205,23 +209,27 @@ export function DashboardPage() {
               </p>
             </div>
 
-            <div className="sv-kpi-hover group cursor-default rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+            <div className="sv-kpi-hover group cursor-default rounded-2xl border border-violet-200/75 dark:border-violet-900/50 bg-gradient-to-br from-white via-white to-violet-50/75 dark:from-slate-900 dark:to-violet-950/25 p-5">
+              <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 text-xs font-medium">
                 <span>Active Learning Goals</span>
-                <Target className="h-4 w-4 text-violet-600 transition-transform duration-200 group-hover:scale-115" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-violet-100/80 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400">
+                  <Target className="h-4 w-4 transition-transform duration-200 group-hover:scale-115" />
+                </span>
               </div>
-              <p className="mt-2 font-display text-2xl font-bold transition-transform duration-200 origin-left group-hover:scale-105">{activeGoals.length}</p>
+              <p className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white transition-transform duration-200 origin-left group-hover:scale-105">{activeGoals.length}</p>
               <p className="mt-2 text-xs text-slate-500">
                 {goals.filter((g) => g.status === 'completed').length} completed goal(s)
               </p>
             </div>
 
-            <div className="sv-kpi-hover group cursor-default rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
-              <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+            <div className="sv-kpi-hover group cursor-default rounded-2xl border border-emerald-200/75 dark:border-emerald-900/50 bg-gradient-to-br from-white via-white to-emerald-50/75 dark:from-slate-900 dark:to-emerald-950/25 p-5">
+              <div className="flex items-center justify-between text-slate-600 dark:text-slate-300 text-xs font-medium">
                 <span>Recent Quiz Average</span>
-                <HelpCircle className="h-4 w-4 text-emerald-600 transition-transform duration-200 group-hover:scale-115" />
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+                  <HelpCircle className="h-4 w-4 transition-transform duration-200 group-hover:scale-115" />
+                </span>
               </div>
-              <p className="mt-2 font-display text-2xl font-bold transition-transform duration-200 origin-left group-hover:scale-105">
+              <p className="mt-2 font-display text-2xl font-bold text-slate-900 dark:text-white transition-transform duration-200 origin-left group-hover:scale-105">
                 {quizzes.length > 0
                   ? `${Math.round(
                       quizzes.reduce((acc, q) => acc + Number(q.score_percentage), 0) / quizzes.length
@@ -273,7 +281,7 @@ export function DashboardPage() {
                     {todaySessions.map((sess) => (
                       <div
                         key={sess.id}
-                        className="sv-tile-hover flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 p-4"
+                        className="sv-tile-hover flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-indigo-100/90 dark:border-indigo-900/50 bg-gradient-to-r from-indigo-50/40 to-white dark:from-indigo-950/20 dark:to-slate-800/40 p-4"
                       >
                         <div>
                           <div className="flex items-center gap-2">
@@ -413,25 +421,25 @@ export function DashboardPage() {
                 <h2 className="font-display text-base font-bold">Quick Shortcuts</h2>
                 <Link
                   to="/understand"
-                  className="sv-tile-hover block rounded-xl border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="sv-tile-hover block rounded-xl border border-sky-200/80 dark:border-sky-900/50 bg-sky-50/60 dark:bg-sky-950/25 px-3.5 py-2.5 text-sm font-medium text-sky-900 dark:text-sky-200 hover:bg-sky-100/70 dark:hover:bg-sky-900/40"
                 >
                   Upload &amp; Understand My Answer →
                 </Link>
                 <Link
                   to="/resources"
-                  className="sv-tile-hover block rounded-xl border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="sv-tile-hover block rounded-xl border border-rose-200/70 dark:border-rose-900/50 bg-rose-50/55 dark:bg-rose-950/25 px-3.5 py-2.5 text-sm font-medium text-rose-900 dark:text-rose-200 hover:bg-rose-100/65 dark:hover:bg-rose-900/40"
                 >
                   Find YouTube Tutorials →
                 </Link>
                 <Link
                   to="/library"
-                  className="sv-tile-hover block rounded-xl border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="sv-tile-hover block rounded-xl border border-emerald-200/80 dark:border-emerald-900/50 bg-emerald-50/55 dark:bg-emerald-950/25 px-3.5 py-2.5 text-sm font-medium text-emerald-900 dark:text-emerald-200 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40"
                 >
                   Open My Learning Library →
                 </Link>
                 <Link
                   to="/career"
-                  className="sv-tile-hover block rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/40 px-3.5 py-2.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/50"
+                  className="sv-tile-hover block rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/75 dark:bg-indigo-950/40 px-3.5 py-2.5 text-sm font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/50"
                 >
                   AI Career Guidance &amp; Education Planner →
                 </Link>

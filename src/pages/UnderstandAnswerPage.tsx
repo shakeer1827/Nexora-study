@@ -278,7 +278,7 @@ export function UnderstandAnswerPage() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Input & OCR */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="rounded-2xl border border-indigo-200/75 border-t-3 border-t-indigo-500/80 dark:border-indigo-900/50 bg-white dark:bg-slate-900 p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-base font-bold flex items-center gap-2">
                 <FileUp className="h-4 w-4 text-indigo-600" />
@@ -341,7 +341,7 @@ export function UnderstandAnswerPage() {
           </div>
 
           {/* AI Output */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between space-y-4">
+          <div className="rounded-2xl border border-violet-200/75 border-t-3 border-t-violet-500/80 dark:border-violet-900/50 bg-white dark:bg-slate-900 p-5 flex flex-col justify-between space-y-4">
             <div>
               <div className="flex items-center justify-between mb-3">
                 <h2 className="font-display text-base font-bold flex items-center gap-2">
@@ -365,7 +365,7 @@ export function UnderstandAnswerPage() {
                   Reading carefully and simplifying...
                 </div>
               ) : aiResult ? (
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/70 p-4 max-h-[500px] overflow-y-auto">
+                <div className="rounded-xl bg-gradient-to-br from-white to-indigo-50/30 dark:from-slate-800/70 dark:to-indigo-950/20 border border-indigo-200/70 dark:border-indigo-900/50 p-4 max-h-[500px] overflow-y-auto">
                   <MarkdownContent content={aiResult} />
                 </div>
               ) : (

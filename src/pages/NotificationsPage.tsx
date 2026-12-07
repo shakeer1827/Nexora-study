@@ -382,13 +382,13 @@ export function NotificationsPage() {
 
         <div className="grid gap-6 lg:grid-cols-2">
           {/* Device Push Status & Preferences */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4">
+          <div className="rounded-2xl border border-indigo-200/75 dark:border-indigo-900/50 bg-gradient-to-br from-white via-white to-indigo-50/40 dark:from-slate-900 dark:to-indigo-950/20 p-5 space-y-4">
             <h2 className="font-display text-base font-bold flex items-center gap-2">
               <BellRing className="h-4 w-4 text-indigo-600" />
               Device &amp; Background Push
             </h2>
 
-            <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-3.5 text-xs space-y-1.5">
+            <div className="rounded-xl border border-indigo-100/80 dark:border-indigo-900/40 bg-indigo-50/45 dark:bg-slate-800/60 p-3.5 text-xs space-y-1.5">
               <p>
                 Browser Support:{' '}
                 <span className="font-semibold">
@@ -530,7 +530,7 @@ export function NotificationsPage() {
           </div>
 
           {/* Reminder Feed */}
-          <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
+          <div className="rounded-2xl border border-violet-200/70 dark:border-violet-900/50 bg-gradient-to-br from-white via-white to-violet-50/35 dark:from-slate-900 dark:to-violet-950/15 p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-base font-bold flex items-center gap-2">
                 <Bell className="h-4 w-4 text-indigo-600" />

@@ -228,7 +228,7 @@ export function AITeacherPage() {
 
         <div className="grid gap-5 lg:grid-cols-4">
           {/* Conversation History */}
-          <aside className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3 h-fit">
+          <aside className="rounded-2xl border border-indigo-200/75 dark:border-indigo-900/50 bg-gradient-to-b from-white to-indigo-50/30 dark:from-slate-900 dark:to-indigo-950/20 p-4 space-y-3 h-fit">
             <h2 className="font-display text-sm font-bold">Previous Sessions</h2>
             {conversations.length === 0 ? (
               <p className="text-xs text-slate-500">Your saved chats will appear here so you can continue anytime.</p>
@@ -258,9 +258,9 @@ export function AITeacherPage() {
           </aside>
 
           {/* Main Teacher Chat */}
-          <div className="lg:col-span-3 flex flex-col rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+          <div className="lg:col-span-3 flex flex-col rounded-2xl border border-indigo-200/75 dark:border-indigo-900/50 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
             {/* Mode Switcher */}
-            <div className="border-b border-slate-100 dark:border-slate-800 p-4 space-y-3">
+            <div className="border-b border-indigo-100/80 dark:border-slate-800 bg-gradient-to-r from-indigo-50/45 via-white to-violet-50/40 dark:from-indigo-950/20 dark:via-slate-900 dark:to-violet-950/20 p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-slate-500">Explanation Mode</span>
                 <input
@@ -308,8 +308,8 @@ export function AITeacherPage() {
                     <div
                       className={`rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                         m.role === 'user'
-                          ? 'max-w-[85%] bg-indigo-600 text-white whitespace-pre-wrap'
-                          : 'w-full max-w-[96%] sm:max-w-[92%] bg-slate-50/90 border border-slate-200/80 dark:bg-slate-800/80 dark:border-slate-700/80 text-slate-800 dark:text-slate-100'
+                          ? 'max-w-[85%] bg-gradient-to-r from-indigo-600 to-violet-600 text-white whitespace-pre-wrap shadow-xs'
+                          : 'w-full max-w-[96%] sm:max-w-[92%] bg-gradient-to-br from-white via-slate-50/70 to-indigo-50/35 border border-indigo-200/70 dark:from-slate-800/90 dark:via-slate-800/80 dark:to-indigo-950/30 dark:border-indigo-900/50 text-slate-800 dark:text-slate-100 shadow-xs'
                       }`}
                     >
                       {m.role === 'assistant' ? <MarkdownContent content={m.content} /> : m.content}
