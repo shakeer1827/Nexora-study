@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "STUDYVERSE — Personal AI Study Mentor",
-  "short_name": "STUDYVERSE",
+  "name": "NEXORA STUDY — Personal AI Study Mentor",
+  "short_name": "NEXORA STUDY",
   "description": "Your personal AI study mentor for adaptive timetables, simplified explanations, quizzes, and gentle progress tracking.",
   "start_url": "/dashboard",
   "scope": "/",

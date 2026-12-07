@@ -206,9 +206,9 @@ export function SettingsProfilePage() {
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3">
-            <h2 className="font-display text-base font-bold">Install STUDYVERSE App</h2>
+            <h2 className="font-display text-base font-bold">Install NEXORA STUDY App</h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Install STUDYVERSE directly on your phone or computer to open it like a native app from your home screen.
+              Install NEXORA STUDY directly on your phone or computer to open it like a native app from your home screen.
             </p>
             <InstallAppButton
               label="Download / Install App"

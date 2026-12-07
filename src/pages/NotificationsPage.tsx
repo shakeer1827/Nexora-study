@@ -117,7 +117,7 @@ export function NotificationsPage() {
       if (perm !== 'granted') {
         setStatus({
           tone: 'error',
-          text: 'Notification permission was blocked or dismissed. Allow notifications for STUDYVERSE in your browser settings, then tap Enable Device Reminders again.',
+          text: 'Notification permission was blocked or dismissed. Allow notifications for NEXORA STUDY in your browser settings, then tap Enable Device Reminders again.',
         });
         return;
       }
@@ -127,7 +127,7 @@ export function NotificationsPage() {
       }
 
       if (!pushSupported || !vapidPublicKey) {
-        const localRes = await showLocalNotification('STUDYVERSE Notifications Ready', {
+        const localRes = await showLocalNotification('NEXORA STUDY Notifications Ready', {
           body: 'Device alerts are enabled for your study sessions.',
           url: '/notifications',
           tag: 'studyverse-ready',
@@ -201,7 +201,7 @@ export function NotificationsPage() {
           method: 'POST',
           body: {
             subscription: subJson,
-            title: 'STUDYVERSE Push Connected',
+            title: 'NEXORA STUDY Push Connected',
             message: 'Your study session reminders are active on this device.',
             url: '/notifications',
           },
@@ -209,7 +209,7 @@ export function NotificationsPage() {
         pushDispatched = true;
       } catch {
         // If remote push relay fails temporarily, still verify notification via Service Worker
-        const localRes = await showLocalNotification('STUDYVERSE Push Connected', {
+        const localRes = await showLocalNotification('NEXORA STUDY Push Connected', {
           body: 'Device reminders are active on this device.',
           url: '/notifications',
           tag: 'studyverse-push-connected',
@@ -225,7 +225,7 @@ export function NotificationsPage() {
       });
     } catch (err) {
       // Fallback to Service Worker local notification if PushManager fails (e.g. Brave/private mode)
-      const localRes = await showLocalNotification('STUDYVERSE Device Alerts Ready', {
+      const localRes = await showLocalNotification('NEXORA STUDY Device Alerts Ready', {
         body: 'Foreground & Service Worker study reminders are active.',
         url: '/notifications',
       });
@@ -257,7 +257,7 @@ export function NotificationsPage() {
             method: 'POST',
             body: {
               subscription: existingSub.toJSON(),
-              title: 'STUDYVERSE Test Reminder',
+              title: 'NEXORA STUDY Test Reminder',
               message: 'Everything is working! Your study session alerts will look like this.',
               url: '/notifications',
             },
@@ -269,7 +269,7 @@ export function NotificationsPage() {
         }
       }
 
-      const localRes = await showLocalNotification('STUDYVERSE Test Reminder', {
+      const localRes = await showLocalNotification('NEXORA STUDY Test Reminder', {
         body: 'Everything is working! Your study session alerts will look like this.',
         url: '/notifications',
         tag: 'studyverse-test',
@@ -410,7 +410,7 @@ export function NotificationsPage() {
               </p>
               <p className="text-slate-500 flex items-start gap-1 pt-1">
                 <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                On iOS Safari, install STUDYVERSE to your Home Screen (PWA) first to receive Web Push alerts.
+                On iOS Safari, install NEXORA STUDY to your Home Screen (PWA) first to receive Web Push alerts.
               </p>
             </div>
 

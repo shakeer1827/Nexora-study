@@ -282,7 +282,7 @@ export function CareerGuidancePage() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">
-                <Sparkles className="h-3.5 w-3.5" /> STUDYVERSE AI Career Guidance &amp; Education Planner
+                <Sparkles className="h-3.5 w-3.5" /> NEXORA STUDY AI Career Guidance &amp; Education Planner
               </div>
               <h1 className="font-display text-2xl sm:text-3xl font-bold">
                 Plan Your Next Step With Clarity
@@ -341,7 +341,7 @@ export function CareerGuidancePage() {
           <div className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-amber-50/70 dark:bg-amber-950/30 px-4 py-3 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200">
             <Database className="h-4 w-4 shrink-0 mt-0.5 text-amber-600" />
             <p>
-              <strong>Cloud Sync Tip:</strong> Your saved career items and roadmaps are currently synced via your browser + core Studyverse bookmarks. To enable the full dedicated Career Guidance Supabase tables, run{' '}
+              <strong>Cloud Sync Tip:</strong> Your saved career items and roadmaps are currently synced via your browser + core Nexora Study bookmarks. To enable the full dedicated Career Guidance Supabase tables, run{' '}
               <code>supabase/migrations/003_career_guidance_schema.sql</code> in your Supabase SQL Editor.
             </p>
           </div>

@@ -302,7 +302,7 @@ export function AICounsellorSection({
                 }`}
               >
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
-                  {msg.role === 'user' ? 'You' : 'STUDYVERSE AI Career Counsellor'}
+                  {msg.role === 'user' ? 'You' : 'NEXORA STUDY AI Career Counsellor'}
                 </p>
                 {msg.role === 'user' ? (
                   <p className="whitespace-pre-line text-slate-800 dark:text-slate-200 leading-relaxed">{msg.content}</p>

@@ -1,5 +1,5 @@
-// STUDYVERSE Service Worker — Installable PWA Shell & Web Push Notifications
-const CACHE_NAME = 'studyverse-shell-v3';
+// NEXORA STUDY Service Worker — Installable PWA Shell & Web Push Notifications
+const CACHE_NAME = 'nexora-study-shell-v1';
 const PRECACHE_URLS = [
   '/',
   '/manifest.webmanifest',
@@ -69,7 +69,7 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('push', (event) => {
   let payload = {
-    title: 'STUDYVERSE Study Reminder',
+    title: 'NEXORA STUDY Reminder',
     body: 'Your study session is ready. Let us learn something new today!',
     url: '/timetable',
     tag: 'studyverse-reminder',

@@ -18,7 +18,7 @@ export function getMotivationalMessage(params: {
   if (totalCompletedSessions > 0) {
     return "You're getting stronger with every session. Pick up where you left off whenever you're ready.";
   }
-  return 'Welcome to STUDYVERSE! Set your first realistic goal and let us learn at a calm, comfortable pace.';
+  return 'Welcome to NEXORA STUDY! Set your first realistic goal and let us learn at a calm, comfortable pace.';
 }
 
 export function formatTime12h(time24: string): string {

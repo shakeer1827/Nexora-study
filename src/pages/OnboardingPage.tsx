@@ -122,7 +122,7 @@ export function OnboardingPage() {
           </div>
           <h1 className="mt-3 font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center justify-center gap-2">
             <BookOpen className="h-6 w-6 text-indigo-600" />
-            Tell STUDYVERSE how you learn best
+            Tell NEXORA STUDY how you learn best
           </h1>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
             Your answers help us build realistic study timetables and explain topics at the right pace.
@@ -265,7 +265,7 @@ export function OnboardingPage() {
             className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-xs hover:bg-indigo-700 disabled:opacity-60 transition-colors"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-            Save Profile &amp; Enter STUDYVERSE
+            Save Profile &amp; Enter NEXORA STUDY
           </button>
         </form>
       </div>

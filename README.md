@@ -1,6 +1,6 @@
-# STUDYVERSE — Your Personal AI Study Mentor
+# NEXORA STUDY — Your Personal AI Study Mentor
 
-STUDYVERSE is a full-stack AI study mentor built with **React + TypeScript + Vite + Tailwind CSS**, **Supabase** (PostgreSQL, Authentication, Row Level Security, Storage, Edge Functions), and a modular **server-side open-weight LLM integration**.
+NEXORA STUDY is a full-stack AI study mentor built with **React + TypeScript + Vite + Tailwind CSS**, **Supabase** (PostgreSQL, Authentication, Row Level Security, Storage, Edge Functions), and a modular **server-side open-weight LLM integration**.
 
 ## 1. Quick Setup
 

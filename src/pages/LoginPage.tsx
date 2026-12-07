@@ -101,7 +101,7 @@ export function LoginPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
               <BookOpen className="h-5 w-5" />
             </div>
-            <span className="font-display text-xl font-bold text-slate-900 dark:text-white">STUDYVERSE</span>
+            <span className="font-display text-xl font-bold text-slate-900 dark:text-white">NEXORA STUDY</span>
           </Link>
           <h1 className="mt-4 font-display text-2xl font-bold text-slate-900 dark:text-white">Welcome back</h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -216,7 +216,7 @@ export function LoginPage() {
         </div>
 
         <p className="text-center text-sm text-slate-600 dark:text-slate-400">
-          New to STUDYVERSE?{' '}
+          New to NEXORA STUDY?{' '}
           <Link to="/signup" className="font-semibold text-indigo-600 hover:text-indigo-700">
             Create an account
           </Link>

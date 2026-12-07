@@ -109,7 +109,7 @@ async function handlePlan(body: Record<string, unknown>, userId: string): Promis
 
   const breakMinutes = includeBreaks ? (dailyMinutes >= 60 ? 10 : 5) : 0;
 
-  const systemPrompt = `You are STUDYVERSE, an empathetic and realistic personal AI study planner.
+  const systemPrompt = `You are NEXORA STUDY, an empathetic and realistic personal AI study planner.
 Generate a realistic ${durationDays}-day learning roadmap tailored to:
 - Student Knowledge Level: ${knowledgeLevel}
 - Preferred Language for explanations: ${preferredLanguage}
@@ -224,7 +224,7 @@ async function handleTeach(body: Record<string, unknown>, userId: string): Promi
 
   const modeInstruction = TEACHER_MODE_INSTRUCTIONS[mode] || TEACHER_MODE_INSTRUCTIONS.beginner;
 
-  const systemPrompt = `You are Shaaj, STUDYVERSE's exceptionally clear, structured, encouraging personal AI tutor.
+  const systemPrompt = `You are Shaaj, NEXORA STUDY's exceptionally clear, structured, encouraging personal AI tutor.
 Student profile:
 - Knowledge Level: ${knowledgeLevel}
 - Preferred Language: ${preferredLanguage}
@@ -289,7 +289,7 @@ async function handleUnderstand(body: Record<string, unknown>, userId: string): 
 
   const actionInstruction = UNDERSTAND_MODE_INSTRUCTIONS[action] || UNDERSTAND_MODE_INSTRUCTIONS.simple_words;
 
-  const systemPrompt = `You are STUDYVERSE's "Understand My Answer" tutor.
+  const systemPrompt = `You are NEXORA STUDY's "Understand My Answer" tutor.
 Student Level: ${knowledgeLevel}
 Preferred Language: ${preferredLanguage}
 Task: ${actionInstruction}
@@ -330,7 +330,7 @@ async function handleQuiz(body: Record<string, unknown>, userId: string): Promis
     throw new ServiceError(400, 'VALIDATION_ERROR', 'Provide a topic or study material to generate a quiz.');
   }
 
-  const systemPrompt = `You are STUDYVERSE's Quiz Generator.
+  const systemPrompt = `You are NEXORA STUDY's Quiz Generator.
 Generate ${count} varied, original questions for:
 - Subject: ${subject}
 - Topic: ${topic || 'Uploaded Material'}
@@ -558,7 +558,7 @@ async function handleRecommendations(body: Record<string, unknown>, userId: stri
     [
       {
         role: 'system',
-        content: `You are STUDYVERSE's adaptive study coach. Based on real student metrics, provide encouraging, specific recommendations and an optional timetable adjustment suggestion (which the student must approve).
+        content: `You are NEXORA STUDY's adaptive study coach. Based on real student metrics, provide encouraging, specific recommendations and an optional timetable adjustment suggestion (which the student must approve).
 Preferred Language: ${preferredLanguage}.
 Never shame low scores. Return ONLY JSON:
 {
@@ -767,7 +767,7 @@ async function handlePushSend(body: Record<string, unknown>): Promise<ApiRespons
       keys: { p256dh: subscription.keys.p256dh, auth: subscription.keys.auth },
     },
     JSON.stringify({
-      title: String(body.title || 'STUDYVERSE Study Reminder'),
+      title: String(body.title || 'NEXORA STUDY Study Reminder'),
       body: String(body.message || 'Hey! Your study session is ready. Let us learn something new today!'),
       url: String(body.url || '/timetable'),
     })
@@ -806,7 +806,7 @@ async function handleCareerCounsel(body: Record<string, unknown>, userId: string
   }
 
   const systemPrompt = [
-    'You are STUDYVERSE AI Career Counsellor, a warm, deeply knowledgeable, completely unbiased Indian education and career counsellor.',
+    'You are NEXORA STUDY AI Career Counsellor, a warm, deeply knowledgeable, completely unbiased Indian education and career counsellor.',
     'Follow these strict honesty and student-first rules:',
     '1. Recommend options STRICTLY matched to the student education stage, favorite subjects, interests, learning style, budget/scholarship needs, and sector goals.',
     '2. NEVER default to Computer Science / B.Tech / Engineering unless the student genuinely expressed interest or aptitude in math/computing/engineering. Present diverse pathways equally when appropriate (BiPC/Medical, Commerce/CA/BBA, Arts/Law/Civil Services, Polytechnic Diploma/ITI/Vocational, Pure Science, Design).',
@@ -899,7 +899,7 @@ async function handleCareerRoadmap(body: Record<string, unknown>, userId: string
   }
 
   const systemPrompt = [
-    'You are an expert Indian Academic & Career Roadmap Architect for STUDYVERSE.',
+    'You are an expert Indian Academic & Career Roadmap Architect for NEXORA STUDY.',
     'Generate a realistic, chronological 6-to-8-step roadmap tailored to the student current stage and target career.',
     'Include real Indian exam prep milestones, official portal checks (such as jeemain.nta.nic.in, neet.nta.nic.in, cets.apsche.ap.gov.in, sbtetap.gov.in, scholarships.gov.in, jnanabhumi.ap.gov.in), skill building, portfolio/projects, and scholarship verification.',
     'Do NOT invent specific unverified exam dates; use clear relative timing strings in target_date like "Month 1-2", "Before Board Exams", "Exam Cycle Window", or null.',

@@ -29,7 +29,7 @@ export function InstallAppButton({
         className={`inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 ${className}`}
       >
         <CheckCircle2 className="h-4 w-4 shrink-0" />
-        <span>STUDYVERSE App Installed</span>
+        <span>NEXORA STUDY App Installed</span>
       </div>
     );
   }
@@ -69,7 +69,7 @@ export function InstallAppButton({
                 </div>
                 <div>
                   <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                    Install STUDYVERSE App
+                    Install NEXORA STUDY App
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Add to your home screen for a full-screen app experience
@@ -143,7 +143,7 @@ export function InstallAppButton({
                       2
                     </span>
                     <span>
-                      Select <strong>Install STUDYVERSE</strong> to pin it to your desktop / app launcher.
+                      Select <strong>Install NEXORA STUDY</strong> to pin it to your desktop / app launcher.
                     </span>
                   </li>
                 </ol>

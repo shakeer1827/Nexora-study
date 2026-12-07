@@ -156,7 +156,7 @@ export function SignUpPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
               <BookOpen className="h-5 w-5" />
             </div>
-            <span className="font-display text-xl font-bold text-slate-900 dark:text-white">STUDYVERSE</span>
+            <span className="font-display text-xl font-bold text-slate-900 dark:text-white">NEXORA STUDY</span>
           </Link>
           <h1 className="mt-4 font-display text-2xl font-bold text-slate-900 dark:text-white">
             Create your student account

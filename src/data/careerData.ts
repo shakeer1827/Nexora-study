@@ -1830,7 +1830,7 @@ export function getDefaultRoadmapTemplate(
       { title: 'Understand Entrance Examination Requirements', description: 'Check AP POLYCET (for Diploma) or future JEE / AP EAPCET / NEET / CLAT requirements.', category: 'exam', official_url: 'https://sbtetap.gov.in/' },
       { title: 'Select a Suitable Junior College or Polytechnic', description: 'Verify accreditation, faculty, fees, and state scholarship eligibility on JnanaBhumi.', category: 'college', official_url: 'https://jnanabhumi.ap.gov.in/' },
       { title: 'Apply for Eligible Scholarships After Admission', description: 'Check AP Post-Matric RTF/MTF or AICTE Pragati/Saksham (for Diploma).', category: 'scholarship', official_url: 'https://scholarships.gov.in/' },
-      { title: 'Complete Intermediate / Diploma With Strong Core Basics', description: 'Build daily study consistency using STUDYVERSE timetables and Practice Quizzes.', category: 'academic' },
+      { title: 'Complete Intermediate / Diploma With Strong Core Basics', description: 'Build daily study consistency using NEXORA STUDY timetables and Practice Quizzes.', category: 'academic' },
       { title: 'Prepare for Degree / Engineering / Medical Entrances', description: 'Attempt AP EAPCET / JEE Main / NEET UG / ECET / CUET UG based on your chosen stream.', category: 'exam' },
       { title: 'Join Target Degree & Build Practical Skills', description: 'Learn programming, lab techniques, communication, and core branch fundamentals.', category: 'skill' },
       { title: 'Complete Real Projects & Industry Internships', description: 'Build portfolio projects and apply for summer internships after 2nd/3rd year.', category: 'internship' },

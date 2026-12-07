@@ -89,14 +89,14 @@ export function ForgotPasswordPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
               <BookOpen className="h-5 w-5" />
             </div>
-            <span className="font-display text-xl font-bold text-slate-900 dark:text-white">STUDYVERSE</span>
+            <span className="font-display text-xl font-bold text-slate-900 dark:text-white">NEXORA STUDY</span>
           </Link>
           <h1 className="mt-4 font-display text-2xl font-bold text-slate-900 dark:text-white">
             {recoveryMode ? 'Choose a new password' : 'Reset your password'}
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             {recoveryMode
-              ? 'Enter a strong new password for your STUDYVERSE account.'
+              ? 'Enter a strong new password for your NEXORA STUDY account.'
               : 'Enter your registered email and we will send you a secure reset link.'}
           </p>
         </div>

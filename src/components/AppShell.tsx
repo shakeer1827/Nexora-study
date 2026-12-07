@@ -163,7 +163,7 @@ export function AppShell({
             </div>
             <div>
               <span className="font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">
-                STUDYVERSE
+                NEXORA STUDY
               </span>
               <span className="block text-[11px] font-medium text-indigo-600 dark:text-indigo-400">
                 AI Study Mentor

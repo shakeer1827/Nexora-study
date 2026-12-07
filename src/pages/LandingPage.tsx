@@ -67,7 +67,7 @@ export function LandingPage() {
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
               <BookOpen className="h-5 w-5" />
             </div>
-            <span className="font-display text-lg font-bold tracking-tight text-slate-900">STUDYVERSE</span>
+            <span className="font-display text-lg font-bold tracking-tight text-slate-900">NEXORA STUDY</span>
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -120,7 +120,7 @@ export function LandingPage() {
           </h1>
 
           <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
-            STUDYVERSE builds realistic daily timetables around your schedule, explains tough concepts in plain
+            NEXORA STUDY builds realistic daily timetables around your schedule, explains tough concepts in plain
             language, reads your handwritten notes, quizzes you automatically, and encourages you through every attempt.
           </p>
 
@@ -196,7 +196,7 @@ export function LandingPage() {
 
       <footer className="border-t border-slate-100 bg-white py-8">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} STUDYVERSE — Personal AI Study Mentor</p>
+          <p>© {new Date().getFullYear()} NEXORA STUDY — Personal AI Study Mentor</p>
           <div className="flex items-center gap-4">
             <Link to="/signup" className="hover:text-indigo-600">Sign Up</Link>
             <Link to="/login" className="hover:text-indigo-600">Log In</Link>
